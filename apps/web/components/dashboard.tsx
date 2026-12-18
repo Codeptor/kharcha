@@ -372,18 +372,24 @@ export function Dashboard({ data }: { data: DashboardData }) {
   }, [])
 
   const providers = useMemo(() => {
-    const map = new Map<string, { costUsd: number; tokens: number }>()
+    const map = new Map<
+      string,
+      { costUsd: number; tokens: number; unpricedTokens: number }
+    >()
     for (const day of filteredDays) {
       for (const seg of day.segments) {
         const p = seg.key.split(":")[0]!
-        const cur = map.get(p) ?? { costUsd: 0, tokens: 0 }
+        const cur = map.get(p) ?? { costUsd: 0, tokens: 0, unpricedTokens: 0 }
         cur.costUsd += seg.costUsd
         cur.tokens += tokenCount(seg)
+        for (const m of seg.modeTotals) {
+          if (m.mode === "unpriced") cur.unpricedTokens += tokenCount(m)
+        }
         map.set(p, cur)
       }
     }
     return [...map.entries()]
-      .map(([provider, { costUsd, tokens }]) => ({ provider, costUsd, tokens }))
+      .map(([provider, totals]) => ({ provider, ...totals }))
       .filter((p) => p.costUsd >= 0.01 || p.tokens > 0)
       .sort((a, b) => b.costUsd - a.costUsd || b.tokens - a.tokens)
   }, [filteredDays])
@@ -1049,7 +1055,7 @@ export function Dashboard({ data }: { data: DashboardData }) {
                   {p.provider}
                 </span>
                 <span className="font-mono text-[10px] text-stone-500 sm:text-[11px] dark:text-stone-500">
-                  {p.costUsd === 0 && p.tokens > 0
+                  {p.costUsd === 0 && p.unpricedTokens > 0
                     ? "unpriced"
                     : fmt(p.costUsd)}
                 </span>
