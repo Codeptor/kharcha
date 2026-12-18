@@ -1,3 +1,5 @@
+import { dashboardModel } from "./model-identity"
+
 type InputRow = {
   day: string
   source: string
@@ -149,7 +151,8 @@ export function buildChartData(rows: InputRow[]): DashboardData {
 
   for (const row of rows) {
     const costUsd = Number(row.costUsd)
-    const segKey = `${row.provider}:${row.model}`
+    const identity = dashboardModel(row.provider, row.model)
+    const segKey = `${identity.maker}:${identity.model}`
     const pricingMode = toPricingMode(row.pricingMode)
     const tokens = rowTokens(row)
     const hasNonzeroTokens = tokenCount(tokens) > 0
@@ -166,7 +169,7 @@ export function buildChartData(rows: InputRow[]): DashboardData {
     } else {
       segments.set(segKey, {
         key: segKey,
-        label: `${row.provider} / ${row.model}`,
+        label: `${identity.maker} / ${identity.model}`,
         costUsd,
         source: row.source,
         rows: 1,

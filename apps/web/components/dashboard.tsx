@@ -427,7 +427,8 @@ export function Dashboard({ data }: { data: DashboardData }) {
   const uniqueSources = useMemo(() => {
     const s = new Set<string>()
     for (const day of filteredDays)
-      for (const seg of day.segments) s.add(seg.source)
+      for (const seg of day.segments)
+        for (const t of seg.sourceTotals) s.add(t.source)
     return s.size
   }, [filteredDays])
 

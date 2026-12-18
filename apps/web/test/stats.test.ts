@@ -102,9 +102,9 @@ describe("computeModelStats", () => {
   it("orders by cost and then by tokens so unpriced models stay ranked", () => {
     expect(stats.map((s) => s.key)).toEqual([
       "openai:gpt-5.5",
-      "openai:fugu-ultra",
+      "sakana:fugu-ultra",
       "moonshotai:kimi-k2.5",
-      "nvidia:z-ai/glm-5.1",
+      "zai:glm-5.1",
     ])
   })
 
@@ -116,7 +116,7 @@ describe("computeModelStats", () => {
   })
 
   it("keeps a rate and the unpriced token count for a partly priced model", () => {
-    const fugu = byKey.get("openai:fugu-ultra")!
+    const fugu = byKey.get("sakana:fugu-ultra")!
     expect(fugu.costUsd).toBeCloseTo(0.3, 10)
     expect(fugu.unpricedTokens).toBe(122_000)
     expect(fugu.costPerMillionTokens).toBeCloseTo(

@@ -22,6 +22,9 @@ import deepseekSvg from "@lobehub/icons-static-svg/icons/deepseek.svg?raw"
 import qwenSvg from "@lobehub/icons-static-svg/icons/qwen.svg?raw"
 import chatglmSvg from "@lobehub/icons-static-svg/icons/chatglm.svg?raw"
 import zaiSvg from "@lobehub/icons-static-svg/icons/zai.svg?raw"
+import alibabaSvg from "@lobehub/icons-static-svg/icons/alibaba.svg?raw"
+import xaiSvg from "@lobehub/icons-static-svg/icons/xai.svg?raw"
+import tencentSvg from "@lobehub/icons-static-svg/icons/tencent.svg?raw"
 import { VENDORED_ICONS } from "@/components/vendored-icons"
 
 function extractPaths(svg: string): string[] {
@@ -63,6 +66,9 @@ const ICON_PATHS: Record<string, string[]> = {
   minimax: extractPaths(minimaxSvg),
   reflection: extractPaths(reflectionSvg),
   "opencode-go": extractPaths(opencodeSvg),
+  alibaba: extractPaths(alibabaSvg),
+  xai: extractPaths(xaiSvg),
+  tencent: extractPaths(tencentSvg),
   ...Object.fromEntries(
     Object.entries(VENDORED_ICONS).map(([k, v]) => [k, v.paths])
   ),
@@ -99,7 +105,7 @@ function getModelIconName(model: string, provider?: string): string {
   if (m.startsWith("mimo")) return "xiaomimimo"
   if (m.startsWith("longcat")) return "longcat"
   if (m.startsWith("beam")) return "reflection"
-  if (m.startsWith("subq")) return "subq"
+  if (m.startsWith("subq")) return "subquadratic"
   if (provider && ICON_PATHS[provider]) return provider
   return m.split("-")[0] ?? provider ?? "unknown"
 }
