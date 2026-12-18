@@ -99,9 +99,23 @@ bun run agy:install
   pay-as-you-go catalog first. A model whose id says `free` is exempt: zero is
   its actual rate, not a missing one, so it prices at $0 even after the catalog
   drops it.
+- The source is the harness (Claude Code, OpenCode, Codex). Where a rule can
+  tell, the provider is the company that makes the model rather than the
+  service that ran it. OpenCode's `google-ai-plan` (the Google AI
+  subscription) is an alias of `google`. Claude Code logs provider
+  `anthropic` for every model, including third-party endpoints such as the
+  `openclaude` lane on OpenCode Go, so `normalizeModelKey` files `minimax-*`
+  under minimax and `deepseek-*` under deepseek, priced at the maker's rate.
+  Any other non-Claude model there stays `anthropic:*` and unpriced until a
+  rule names its maker; never guess the lane.
 - OpenCode's `claude-agent` provider (`opus`, `sonnet`, `fable`) runs Claude
   Code, so its turns are already in `~/.claude/projects` under the real model
   ids. The OpenCode reader drops them; reading both doubled those tokens.
+- Two production rows stay unpriced on purpose. `sakana:fugu` (2026-06-27):
+  until 2027-01-05 Sakana bills bare `fugu` at the rate of whichever model
+  served the request, and the rollout that named it is gone.
+  `openai:codex-auto-review` (2026-09-07): OpenAI publishes no rate, and
+  auto-review is free with a ChatGPT sign-in only from 2026-10-06.
 - `CUSTOM_PRICING` holds only models the catalog lacks, each citing its source.
   An entry replaces the catalog's rate and its tiers, so delete it once
   models.dev lists the model.
