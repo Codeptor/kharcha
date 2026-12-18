@@ -23,6 +23,13 @@ describe("normalizeModelKey", () => {
     })
   })
 
+  it("routes other non-Claude Claude Code models to OpenCode Go", () => {
+    expect(normalizeModelKey("anthropic", "deepseek-v4.1-flash")).toEqual({
+      provider: "opencode-go",
+      model: "deepseek-v4.1-flash",
+    })
+  })
+
   it("keeps codex model ids intact", () => {
     expect(normalizeModelKey("openai", "gpt-5.3-codex")).toEqual({
       provider: "openai",

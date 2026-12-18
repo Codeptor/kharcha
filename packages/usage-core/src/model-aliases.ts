@@ -121,6 +121,13 @@ export function normalizeModelKey(
     return { provider: "minimax", model }
   }
 
+  // Since 2026-10-05 the `openclaude` shell lane points Claude Code at OpenCode
+  // Go's Anthropic endpoint, and Claude Code still logs provider "anthropic".
+  // A non-Claude model that no rule above claims came through that lane.
+  if (provider === "anthropic" && !model.startsWith("claude-")) {
+    return { provider: "opencode-go", model }
+  }
+
   if (WRAPPED_CLAUDE_PROVIDERS.has(provider)) {
     const wrappedModel = model.includes("/")
       ? (model.split("/").pop() ?? model)
