@@ -108,6 +108,18 @@ bun run agy:install
   under minimax and `deepseek-*` under deepseek, priced at the maker's rate.
   Any other non-Claude model there stays `anthropic:*` and unpriced until a
   rule names its maker; never guess the lane.
+- The dashboard shows one row per model, filed under its maker. Stored rows
+  keep the provider that ran them, since pricing and dedupe keys use it.
+  `dashboardModel` (`apps/web/lib/dashboard/model-identity.ts`) lowercases the
+  last `/` segment of the id, strips the tier suffixes `-abliterated`,
+  `-abliterated-fast`, `-free` and `-contributor`, and names the maker from the
+  id prefix. An id no rule matches stays under the provider that ran it, with
+  `opencode-go` shown as `opencode`. A new maker key needs a company mark in
+  `ICON_PATHS`. `deepseek-flash` and every `deepseek-v4-flash*` or
+  `deepseek-v4.1-flash*` id fold into `deepseek-v4.1-flash` (Bhanu counts them
+  as one model; V4 Pro stays apart). `deepseek-flash` is DeepSeek's name for
+  its current Flash model, V4.1 Flash as of 2026-12-18: when DeepSeek moves it
+  to a newer model, end the fold at the switch date.
 - OpenCode's `claude-agent` provider (`opus`, `sonnet`, `fable`) runs Claude
   Code, so its turns are already in `~/.claude/projects` under the real model
   ids. The OpenCode reader drops them; reading both doubled those tokens.
