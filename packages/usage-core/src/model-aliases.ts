@@ -12,6 +12,9 @@ const PROVIDER_ALIASES: Record<string, string> = {
   // The DeepSeek Harness names DeepSeek's own API `deepseek-official`, while the
   // omp harness records the same API as `deepseek`. One vendor, one provider id.
   "deepseek-official": "deepseek",
+  // OpenCode's provider for the Google AI subscription: Google serves its own
+  // Gemini models, so the rows sit under Google at Google's list rate.
+  "google-ai-plan": "google",
 }
 
 // Models served through Alibaba Model Studio's Anthropic-compatible endpoint
@@ -121,11 +124,10 @@ export function normalizeModelKey(
     return { provider: "minimax", model }
   }
 
-  // Since 2026-10-05 the `openclaude` shell lane points Claude Code at OpenCode
-  // Go's Anthropic endpoint, and Claude Code still logs provider "anthropic".
-  // A non-Claude model that no rule above claims came through that lane.
-  if (provider === "anthropic" && !model.startsWith("claude-")) {
-    return { provider: "opencode-go", model }
+  // Likewise DeepSeek models Claude Code ran through a third-party endpoint
+  // (the openclaude lane): rows sit under the model's maker, priced at its rate.
+  if (provider === "anthropic" && /^deepseek-/iu.test(model)) {
+    return { provider: "deepseek", model }
   }
 
   if (WRAPPED_CLAUDE_PROVIDERS.has(provider)) {

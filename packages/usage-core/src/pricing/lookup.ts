@@ -68,9 +68,7 @@ function borrowRetail(index: RetailIndex, key: string): PricingSnapshot | null {
   return best
 }
 
-// Providers that publish no per-token rates of their own. `google-ai-plan` is
-// OpenCode's Google AI subscription provider for Gemini; it borrows Google's list rate.
-const GATEWAYS = new Set(["nvidia", "tokenrouter", "opencode", "openrouter", "qwencloud", "google-ai-plan"])
+const GATEWAYS = new Set(["nvidia", "tokenrouter", "opencode", "openrouter", "qwencloud"])
 const isFree = (modelId: string) => /(^|[-_/])free($|[-_/])|free$/i.test(modelId)
 
 /**

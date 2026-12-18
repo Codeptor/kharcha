@@ -23,9 +23,9 @@ describe("normalizeModelKey", () => {
     })
   })
 
-  it("routes other non-Claude Claude Code models to OpenCode Go", () => {
+  it("routes DeepSeek models logged through Claude Code to deepseek", () => {
     expect(normalizeModelKey("anthropic", "deepseek-v4.1-flash")).toEqual({
-      provider: "opencode-go",
+      provider: "deepseek",
       model: "deepseek-v4.1-flash",
     })
   })
